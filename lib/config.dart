@@ -12,6 +12,8 @@ const String _debugServerUrlIosAndWeb =
     "http://localhost:3000"; // This address is for iOS simulator and web browsers
 const String _webDevServerOrigin = "http://localhost:51758";
 
+const _debugServerUrlOverride = String.fromEnvironment("DEBUG_SERVER_URL");
+
 const String _serverUrl = "https://localhost:3000";
 const String? _alternativeDemoAccountServerUrl = null;
 
@@ -47,6 +49,10 @@ String serverAddressForDemoAccountLogin(String currentServerAddress) {
 String defaultServerUrl() {
   if (kReleaseMode) {
     return _serverUrl;
+  }
+
+  if (_debugServerUrlOverride.isNotEmpty) {
+    return _debugServerUrlOverride;
   }
 
   if (kIsWeb) {
