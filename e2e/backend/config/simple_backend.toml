@@ -1,0 +1,16 @@
+# Backend config for end-to-end tests. Do not use in production.
+
+[general]
+# Disables TLS config check, enables Swagger UI on local bot API port etc.
+debug = true
+debug_face_detection_result = true
+
+[socket]
+public_api = "127.0.0.1:47124"
+local_bot_api_port = 47125
+
+[api]
+# Origins of the Flutter web app when it is run by e2e tests
+allowed_web_origins = ["http://localhost:47123", "http://127.0.0.1:47123"]
+
+[database.sqlite]

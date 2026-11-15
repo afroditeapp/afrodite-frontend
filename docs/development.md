@@ -15,6 +15,9 @@ run, choose **New account**.
 After saving a Dart edit, press `r` in the frontend terminal to hot reload it.
 The local API runs at `http://localhost:3000`.
 
+The [web end-to-end tests](../e2e/README.md) start a separate backend, so you
+can leave the development servers running.
+
 ## Debugging in Visual Studio Code
 
 To debug with a local Flutter SDK, install the [web build dependencies](../README.md#web-builds-on-ubuntu-2204-and-macos)

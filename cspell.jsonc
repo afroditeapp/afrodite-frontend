@@ -90,6 +90,9 @@
     "imageops",
     "lanczos",
     "mktemp",
-    "trixie"
+    "trixie",
+    "libsqlite",
+    "libpq",
+    "noproxy"
   ]
 }

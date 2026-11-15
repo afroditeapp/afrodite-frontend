@@ -9,6 +9,7 @@ fmt:
 	-name "*.dart" \
 	! -name "*.g.dart" \
 	! -name "*.freezed.dart" \
+	! -path "./test_bundle.dart" \
 	! -path "./packages/api_client/*" \
 	! -path "./lib/l10n/*" \
 	! -path "*/.dart_tool/*" \
@@ -23,6 +24,7 @@ check-fmt:
 	-name "*.dart" \
 	! -name "*.g.dart" \
 	! -name "*.freezed.dart" \
+	! -path "./test_bundle.dart" \
 	! -path "./packages/api_client/*" \
 	! -path "./lib/l10n/*" \
 	! -path "*/.dart_tool/*" \
