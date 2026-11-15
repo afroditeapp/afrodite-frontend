@@ -82,6 +82,9 @@ class PushNotificationManager extends AppSingleton {
     }
 
     await _initNativePushIfNeeded();
+    if (!_nativePushInitialized) {
+      return;
+    }
 
     if (_tokenSubscription == null) {
       _tokenSubscription = NativePush().notificationTokenStream.listen((tokenTuple) {
@@ -101,6 +104,12 @@ class PushNotificationManager extends AppSingleton {
   /// Can be called multiple times
   Future<void> _initNativePushIfNeeded() async {
     if (!_nativePushInitialized) {
+      final vapidKey = await getVapidKey();
+      if (kIsWeb && vapidKey == null) {
+        _log.fine("Skipping web push registration because no VAPID key is available");
+        return;
+      }
+
       final Map<String, String>? firebaseOptions;
       if (!kIsWeb && Platform.isAndroid) {
         firebaseOptions = DefaultFirebaseOptions.android.toMapForNativePush();
@@ -117,10 +126,16 @@ class PushNotificationManager extends AppSingleton {
       }
 
       _log.fine("Running native push registerForRemoteNotification function");
-      final registered = await NativePush().registerForRemoteNotification(
-        options: [],
-        vapidKey: await getVapidKey(),
-      );
+      final bool registered;
+      try {
+        registered = await NativePush().registerForRemoteNotification(
+          options: [],
+          vapidKey: vapidKey,
+        );
+      } catch (e) {
+        _log.error("Native push registerForRemoteNotification failed, error: $e");
+        return;
+      }
       if (!registered) {
         _log.error("Failed to register for remote notifications");
         return;
@@ -186,16 +201,16 @@ class PushNotificationManager extends AppSingleton {
           return dbVapidKey.key;
         }
 
-        await repositories.common.receivePushNotificationInfo();
+        final result = await repositories.common.receivePushNotificationInfo();
+        if (result.isErr()) {
+          _log.error("Getting push notification info failed");
+          return null;
+        }
 
         final dbVapidKeySecond = await repositories.accountDb
             .accountStreamSingle((db) => db.app.watchVapidPublicKey())
             .ok();
-        if (dbVapidKeySecond != null) {
-          return dbVapidKeySecond.key;
-        }
-
-        _log.error("Getting VAPID public key failed");
+        return dbVapidKeySecond?.key;
       }
     }
     return null;
