@@ -31,7 +31,9 @@ Main branch might be broken or incompatible with the backend.
    If building for Web then also run
    [Web build required commands](#web-build-required-commands) once.
 
-3. Build and run the frontend.
+3. To run against a local backend in your browser, follow the
+   [local web development guide](docs/development.md#local-web-development).
+   For a release build, run the following commands.
 
 ```
 flutter devices
