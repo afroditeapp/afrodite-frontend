@@ -10,6 +10,7 @@ export 'package:app/config_slim.dart' show DEFAULT_ORIENTATIONS;
 const String _debugServerUrlAndroid = "http://10.0.2.2:3000"; // Android emulator host
 const String _debugServerUrlIosAndWeb =
     "http://localhost:3000"; // This address is for iOS simulator and web browsers
+const String _webDevServerOrigin = "http://localhost:51758";
 
 const String _serverUrl = "https://localhost:3000";
 const String? _alternativeDemoAccountServerUrl = null;
@@ -49,7 +50,8 @@ String defaultServerUrl() {
   }
 
   if (kIsWeb) {
-    return getServerAddressFromBrowserAddressBar();
+    final pageOrigin = getServerAddressFromBrowserAddressBar();
+    return pageOrigin == _webDevServerOrigin ? _debugServerUrlIosAndWeb : pageOrigin;
   } else if (Platform.isIOS) {
     return _debugServerUrlIosAndWeb;
   } else if (Platform.isAndroid) {
