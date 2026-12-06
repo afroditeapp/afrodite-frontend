@@ -89,6 +89,7 @@
     "bindgen",
     "imageops",
     "lanczos",
-    "mktemp"
+    "mktemp",
+    "trixie"
   ]
 }

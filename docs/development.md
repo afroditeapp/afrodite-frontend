@@ -1,29 +1,25 @@
 # Local web development
 
-With Docker, Flutter, Rust, and wasm-pack 0.15.0 installed, run these two commands
-in separate terminals.
-
-In the [backend checkout](https://github.com/afroditeapp/afrodite-backend/blob/ac9da70aa7d04ef415e7b63cf29bafe311a04cf1/README.md#docker), run
+Install Docker and Make. Open one terminal in the
+[backend checkout](https://github.com/afroditeapp/afrodite-backend)
+and another in the frontend checkout. Run this command in each terminal.
 
 ```sh
 make run-docker-dev
 ```
 
-In the frontend checkout, run
+Once Flutter is serving the app, open <http://localhost:51758>. From the ⋮ menu,
+choose **Demo account login** and submit the prefilled credentials. On the first
+run, choose **New account**.
 
-```sh
-make run-web-dev
-```
-
-Open <http://localhost:51758>. From the ⋮ menu, choose **Demo account login**
-and submit the prefilled credentials. On the first run, choose **New account**.
-
+After saving a Dart edit, press `r` in the frontend terminal to hot reload it.
 The local API runs at `http://localhost:3000`.
 
 ## Debugging in Visual Studio Code
 
-Start the backend, run `make prepare-web` in the frontend checkout, then launch
-Chrome using this entry in the `configurations` array in `.vscode/launch.json`.
+To debug with a local Flutter SDK, install the [web build dependencies](../README.md#web-builds-on-ubuntu-2204-and-macos)
+and start the Docker backend. Run `make prepare-web` in the frontend checkout,
+then launch Chrome using this entry in the `configurations` array in `.vscode/launch.json`.
 
 ```json
 {
