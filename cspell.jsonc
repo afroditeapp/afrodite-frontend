@@ -88,6 +88,7 @@
     "fliph",
     "bindgen",
     "imageops",
-    "lanczos"
+    "lanczos",
+    "mktemp"
   ]
 }
