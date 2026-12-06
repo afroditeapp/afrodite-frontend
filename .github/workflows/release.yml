@@ -41,10 +41,12 @@ jobs:
         with:
           flutter-version-file: pubspec.yaml
 
-      - name: Create services config
+      - name: Create missing services config
         env:
           CONFIG_SERVICES_DART: ${{ secrets.CONFIG_SERVICES_DART }}
-        run: printf '%s\n' "${CONFIG_SERVICES_DART:?secret is not set}" > lib/config_services.dart
+        run: |
+          test -f lib/config_services.dart ||
+            printf '%s\n' "${CONFIG_SERVICES_DART:?set this secret when lib/config_services.dart is missing}" > lib/config_services.dart
 
       - name: Build Android release
         run: |
@@ -71,10 +73,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Create services config
+      - name: Create missing services config
         env:
           CONFIG_SERVICES_DART: ${{ secrets.CONFIG_SERVICES_DART }}
-        run: printf '%s\n' "${CONFIG_SERVICES_DART:?secret is not set}" > lib/config_services.dart
+        run: |
+          test -f lib/config_services.dart ||
+            printf '%s\n' "${CONFIG_SERVICES_DART:?set this secret when lib/config_services.dart is missing}" > lib/config_services.dart
 
       - name: Build web
         uses: ./.github/actions/build-web
