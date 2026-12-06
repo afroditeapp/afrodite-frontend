@@ -9,10 +9,13 @@ import 'package:app/ui/normal/settings.dart';
 import 'package:app/ui/normal/settings/admin/account_admin_settings.dart';
 import 'package:app/ui_utils/consts/padding.dart';
 import 'package:app/ui_utils/dialog.dart';
+import 'package:app/ui_utils/extensions/locale.dart';
 import 'package:app/ui_utils/extensions/other.dart';
 import 'package:app/ui_utils/list.dart';
 import 'package:app/ui_utils/padding.dart';
 import 'package:app/ui_utils/snack_bar.dart';
+import 'package:app/ui_utils/time.dart';
+import 'package:app/utils/api.dart';
 import 'package:app/utils/result.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -97,29 +100,39 @@ class _ViewAccountsScreenState extends State<ViewAccountsScreen> {
   int _attestationValidityIndex = 0;
 
   final TextEditingController _ipCountryController = TextEditingController();
+  final TextEditingController _emailContainsController = TextEditingController();
+  final TextEditingController _profileNameContainsController = TextEditingController();
 
   final AccountExtraInfoSettings _extraInfo = AccountExtraInfoSettings();
 
   @override
   void dispose() {
     _ipCountryController.dispose();
+    _emailContainsController.dispose();
+    _profileNameContainsController.dispose();
     super.dispose();
   }
 
   AccountFilters? _buildFilters() {
     final ipCountry = _ipCountryController.text.trim().toUpperCase();
+    final emailContains = _emailContainsController.text.trim();
+    final profileNameContains = _profileNameContainsController.text.trim();
     final filters = AccountFilters(
       accountOnline: _accountOnlineFilterOptions[_accountOnlineIndex].$1,
       accountState: _accountStateFilterOptions[_accountStateIndex].$1,
+      emailContains: emailContains.isEmpty ? null : emailContains,
       loginSessionBasicAppAttestationValidity:
           _attestationValidityFilterOptions[_attestationValidityIndex].$1,
       loginSessionIpCountryIsNot: ipCountry.isEmpty ? null : ipCountry,
+      profileNameContains: profileNameContains.isEmpty ? null : profileNameContains,
       profileVisibility: _profileVisibilityFilterOptions[_profileVisibilityIndex].$1,
     );
     if (filters.accountOnline == null &&
         filters.accountState == null &&
+        filters.emailContains == null &&
         filters.loginSessionBasicAppAttestationValidity == null &&
         filters.loginSessionIpCountryIsNot == null &&
+        filters.profileNameContains == null &&
         filters.profileVisibility == null) {
       return null;
     }
@@ -128,6 +141,8 @@ class _ViewAccountsScreenState extends State<ViewAccountsScreen> {
 
   AccountExtraInfoSettings _copyExtraInfo() {
     return AccountExtraInfoSettings(
+      accountCreatedTime: _extraInfo.accountCreatedTime,
+      accountIdDb: _extraInfo.accountIdDb,
       accountOnline: _extraInfo.accountOnline,
       accountState: _extraInfo.accountState,
       emailAddress: _extraInfo.emailAddress,
@@ -242,6 +257,33 @@ class _ViewAccountsScreenState extends State<ViewAccountsScreen> {
           onChanged: (_) => setState(() {}),
         ),
       ),
+      const Padding(padding: EdgeInsets.all(8.0)),
+      hPad(
+        TextField(
+          controller: _emailContainsController,
+          decoration: const InputDecoration(
+            labelText: "Email contains",
+            helperText: "Case insensitive substring match on current or pending email address. Empty means no filter.",
+            helperMaxLines: 2,
+            border: OutlineInputBorder(),
+          ),
+          keyboardType: TextInputType.emailAddress,
+          onChanged: (_) => setState(() {}),
+        ),
+      ),
+      const Padding(padding: EdgeInsets.all(8.0)),
+      hPad(
+        TextField(
+          controller: _profileNameContainsController,
+          decoration: const InputDecoration(
+            labelText: "Profile name contains",
+            helperText: "Case insensitive substring match. Accounts without a profile name are not included. Empty means no filter.",
+            helperMaxLines: 2,
+            border: OutlineInputBorder(),
+          ),
+          onChanged: (_) => setState(() {}),
+        ),
+      ),
     ];
   }
 
@@ -255,6 +297,16 @@ class _ViewAccountsScreenState extends State<ViewAccountsScreen> {
     }
 
     return [
+      switchTile(
+        "Account created time",
+        _extraInfo.accountCreatedTime,
+        (value) => _extraInfo.accountCreatedTime = value,
+      ),
+      switchTile(
+        "Account ID DB",
+        _extraInfo.accountIdDb,
+        (value) => _extraInfo.accountIdDb = value,
+      ),
       switchTile(
         "Account online",
         _extraInfo.accountOnline,
@@ -651,6 +703,17 @@ class _BrowseAccountsScreenState extends State<BrowseAccountsScreen> {
 
   List<String> _entryInfoLines(AccountEntry item) {
     final lines = <String>[item.accountId.aid];
+
+    final accountIdDb = item.accountIdDb;
+    if (accountIdDb != null) {
+      lines.add("DB ID: $accountIdDb");
+    }
+
+    final accountCreatedTime = item.accountCreatedTime;
+    if (accountCreatedTime != null) {
+      final localeString = Localizations.localeOf(context).localeString();
+      lines.add("Created: ${fullTimeString(accountCreatedTime.toUtcDateTime(), localeString)}");
+    }
 
     final accountState = item.accountState;
     if (accountState != null) {

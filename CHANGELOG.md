@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Add email and profile name filters and account created time and database ID
+  extra info options to the admin "View accounts (advanced)" screen
+
 ## [0.27.2] - 2026-11-26
 
 ### Added
