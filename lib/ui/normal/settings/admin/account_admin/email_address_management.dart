@@ -120,6 +120,16 @@ class _EmailAddressManagementScreenState extends State<EmailAddressManagementScr
       children: [
         if (state.email != null) ...[
           SelectableText(state.email!, style: Theme.of(context).textTheme.bodyLarge),
+          const Padding(padding: EdgeInsets.all(4.0)),
+          Text(state.emailVerified ? "Verified" : "Not verified"),
+          const Padding(padding: EdgeInsets.all(8.0)),
+          ElevatedButton.icon(
+            onPressed: () => _setEmailVerified(state, !state.emailVerified),
+            icon: Icon(state.emailVerified ? Icons.verified_outlined : Icons.verified),
+            label: Text(
+              state.emailVerified ? "Mark email as not verified" : "Mark email as verified",
+            ),
+          ),
           const Padding(padding: EdgeInsets.all(8.0)),
         ] else ...[
           Text("No email address set", style: Theme.of(context).textTheme.bodyMedium),
@@ -189,6 +199,37 @@ class _EmailAddressManagementScreenState extends State<EmailAddressManagementScr
       showSnackBar(R.strings.generic_error);
     } else {
       showSnackBar(newEnabled ? "Email login enabled" : "Email login disabled");
+      await _getData();
+    }
+  }
+
+  Future<void> _setEmailVerified(EmailAddressStateAdmin currentState, bool verified) async {
+    final confirmed = await showConfirmDialog(
+      context,
+      verified ? "Mark email as verified?" : "Mark email as not verified?",
+      details: currentState.email,
+    );
+
+    if (confirmed != true) {
+      return;
+    }
+
+    final result = await widget.api
+        .accountAdminAction(
+          (api) => api.postSetEmailVerified(
+            SetEmailVerified(accountId: widget.accountId, verified: verified),
+          ),
+        )
+        .ok();
+
+    if (!context.mounted) {
+      return;
+    }
+
+    if (result == null) {
+      showSnackBar(R.strings.generic_error);
+    } else {
+      showSnackBar(verified ? "Email marked as verified" : "Email marked as not verified");
       await _getData();
     }
   }

@@ -6,6 +6,8 @@
 
 - Add email and profile name filters and account created time and database ID
   extra info options to the admin "View accounts (advanced)" screen
+- Show email verification state and add a button to change it on the admin
+  email address management screen
 
 ## [0.27.2] - 2026-11-26
 
