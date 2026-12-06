@@ -457,6 +457,7 @@ lib/model/server_message_type.dart
 lib/model/server_version.dart
 lib/model/set_account_ban_state.dart
 lib/model/set_email_login_enabled.dart
+lib/model/set_email_verified.dart
 lib/model/set_initial_email.dart
 lib/model/set_profile_content.dart
 lib/model/set_profile_name.dart

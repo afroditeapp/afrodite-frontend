@@ -17,6 +17,7 @@ class EmailAddressStateAdmin {
     this.emailChange,
     this.emailChangeVerified = false,
     this.emailLoginEnabled = true,
+    this.emailVerified = false,
   });
 
   ///
@@ -39,12 +40,15 @@ class EmailAddressStateAdmin {
 
   bool emailLoginEnabled;
 
+  bool emailVerified;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is EmailAddressStateAdmin &&
     other.email == email &&
     other.emailChange == emailChange &&
     other.emailChangeVerified == emailChangeVerified &&
-    other.emailLoginEnabled == emailLoginEnabled;
+    other.emailLoginEnabled == emailLoginEnabled &&
+    other.emailVerified == emailVerified;
 
   @override
   int get hashCode =>
@@ -52,10 +56,11 @@ class EmailAddressStateAdmin {
     (email == null ? 0 : email!.hashCode) +
     (emailChange == null ? 0 : emailChange!.hashCode) +
     (emailChangeVerified.hashCode) +
-    (emailLoginEnabled.hashCode);
+    (emailLoginEnabled.hashCode) +
+    (emailVerified.hashCode);
 
   @override
-  String toString() => 'EmailAddressStateAdmin[email=$email, emailChange=$emailChange, emailChangeVerified=$emailChangeVerified, emailLoginEnabled=$emailLoginEnabled]';
+  String toString() => 'EmailAddressStateAdmin[email=$email, emailChange=$emailChange, emailChangeVerified=$emailChangeVerified, emailLoginEnabled=$emailLoginEnabled, emailVerified=$emailVerified]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -71,6 +76,7 @@ class EmailAddressStateAdmin {
     }
       json[r'email_change_verified'] = this.emailChangeVerified;
       json[r'email_login_enabled'] = this.emailLoginEnabled;
+      json[r'email_verified'] = this.emailVerified;
     return json;
   }
 
@@ -93,6 +99,7 @@ class EmailAddressStateAdmin {
         emailChange: mapValueOfType<String>(json, r'email_change'),
         emailChangeVerified: mapValueOfType<bool>(json, r'email_change_verified') ?? false,
         emailLoginEnabled: mapValueOfType<bool>(json, r'email_login_enabled') ?? true,
+        emailVerified: mapValueOfType<bool>(json, r'email_verified') ?? false,
       );
     }
     return null;

@@ -13,7 +13,9 @@ part of openapi.api;
 class ProfileIteratorPageValue {
   /// Returns a new [ProfileIteratorPageValue] instance.
   ProfileIteratorPageValue({
+    this.accountCreatedTime,
     required this.accountId,
+    this.accountIdDb,
     this.accountOnline,
     this.accountState,
     required this.age,
@@ -24,7 +26,24 @@ class ProfileIteratorPageValue {
     this.profileVisibility,
   });
 
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  UnixTime? accountCreatedTime;
+
   AccountId accountId;
+
+  /// This is guaranteed to not be reused for another account
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  int? accountIdDb;
 
   ///
   /// Please note: This property should have been non-nullable! Since the specification file
@@ -87,7 +106,9 @@ class ProfileIteratorPageValue {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ProfileIteratorPageValue &&
+    other.accountCreatedTime == accountCreatedTime &&
     other.accountId == accountId &&
+    other.accountIdDb == accountIdDb &&
     other.accountOnline == accountOnline &&
     other.accountState == accountState &&
     other.age == age &&
@@ -100,7 +121,9 @@ class ProfileIteratorPageValue {
   @override
   int get hashCode =>
     // ignore: unnecessary_parenthesis
+    (accountCreatedTime == null ? 0 : accountCreatedTime!.hashCode) +
     (accountId.hashCode) +
+    (accountIdDb == null ? 0 : accountIdDb!.hashCode) +
     (accountOnline == null ? 0 : accountOnline!.hashCode) +
     (accountState == null ? 0 : accountState!.hashCode) +
     (age.hashCode) +
@@ -111,11 +134,21 @@ class ProfileIteratorPageValue {
     (profileVisibility == null ? 0 : profileVisibility!.hashCode);
 
   @override
-  String toString() => 'ProfileIteratorPageValue[accountId=$accountId, accountOnline=$accountOnline, accountState=$accountState, age=$age, email=$email, loginSession=$loginSession, loginSessionIpCountry=$loginSessionIpCountry, name=$name, profileVisibility=$profileVisibility]';
+  String toString() => 'ProfileIteratorPageValue[accountCreatedTime=$accountCreatedTime, accountId=$accountId, accountIdDb=$accountIdDb, accountOnline=$accountOnline, accountState=$accountState, age=$age, email=$email, loginSession=$loginSession, loginSessionIpCountry=$loginSessionIpCountry, name=$name, profileVisibility=$profileVisibility]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+    if (this.accountCreatedTime != null) {
+      json[r'account_created_time'] = this.accountCreatedTime;
+    } else {
+      json[r'account_created_time'] = null;
+    }
       json[r'account_id'] = this.accountId;
+    if (this.accountIdDb != null) {
+      json[r'account_id_db'] = this.accountIdDb;
+    } else {
+      json[r'account_id_db'] = null;
+    }
     if (this.accountOnline != null) {
       json[r'account_online'] = this.accountOnline;
     } else {
@@ -174,7 +207,9 @@ class ProfileIteratorPageValue {
       }());
 
       return ProfileIteratorPageValue(
+        accountCreatedTime: UnixTime.fromJson(json[r'account_created_time']),
         accountId: AccountId.fromJson(json[r'account_id'])!,
+        accountIdDb: mapValueOfType<int>(json, r'account_id_db'),
         accountOnline: mapValueOfType<bool>(json, r'account_online'),
         accountState: AccountState.fromJson(json[r'account_state']),
         age: mapValueOfType<int>(json, r'age')!,

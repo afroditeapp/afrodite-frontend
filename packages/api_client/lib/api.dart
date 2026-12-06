@@ -475,6 +475,7 @@ part 'model/server_message_type.dart';
 part 'model/server_version.dart';
 part 'model/set_account_ban_state.dart';
 part 'model/set_email_login_enabled.dart';
+part 'model/set_email_verified.dart';
 part 'model/set_initial_email.dart';
 part 'model/set_profile_content.dart';
 part 'model/set_profile_name.dart';

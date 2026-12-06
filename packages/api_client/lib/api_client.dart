@@ -1053,6 +1053,8 @@ class ApiClient {
           return SetAccountBanState.fromJson(value);
         case 'SetEmailLoginEnabled':
           return SetEmailLoginEnabled.fromJson(value);
+        case 'SetEmailVerified':
+          return SetEmailVerified.fromJson(value);
         case 'SetInitialEmail':
           return SetInitialEmail.fromJson(value);
         case 'SetProfileContent':

@@ -13,6 +13,8 @@ part of openapi.api;
 class AccountExtraInfoSettings {
   /// Returns a new [AccountExtraInfoSettings] instance.
   AccountExtraInfoSettings({
+    this.accountCreatedTime = false,
+    this.accountIdDb = false,
     this.accountOnline = false,
     this.accountState = false,
     this.emailAddress = false,
@@ -22,6 +24,10 @@ class AccountExtraInfoSettings {
     this.loginSessionLoginMethod = false,
     this.profileVisibility = false,
   });
+
+  bool accountCreatedTime;
+
+  bool accountIdDb;
 
   bool accountOnline;
 
@@ -41,6 +47,8 @@ class AccountExtraInfoSettings {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AccountExtraInfoSettings &&
+    other.accountCreatedTime == accountCreatedTime &&
+    other.accountIdDb == accountIdDb &&
     other.accountOnline == accountOnline &&
     other.accountState == accountState &&
     other.emailAddress == emailAddress &&
@@ -53,6 +61,8 @@ class AccountExtraInfoSettings {
   @override
   int get hashCode =>
     // ignore: unnecessary_parenthesis
+    (accountCreatedTime.hashCode) +
+    (accountIdDb.hashCode) +
     (accountOnline.hashCode) +
     (accountState.hashCode) +
     (emailAddress.hashCode) +
@@ -63,10 +73,12 @@ class AccountExtraInfoSettings {
     (profileVisibility.hashCode);
 
   @override
-  String toString() => 'AccountExtraInfoSettings[accountOnline=$accountOnline, accountState=$accountState, emailAddress=$emailAddress, loginSessionAppAttestationInfo=$loginSessionAppAttestationInfo, loginSessionClientType=$loginSessionClientType, loginSessionIpCountry=$loginSessionIpCountry, loginSessionLoginMethod=$loginSessionLoginMethod, profileVisibility=$profileVisibility]';
+  String toString() => 'AccountExtraInfoSettings[accountCreatedTime=$accountCreatedTime, accountIdDb=$accountIdDb, accountOnline=$accountOnline, accountState=$accountState, emailAddress=$emailAddress, loginSessionAppAttestationInfo=$loginSessionAppAttestationInfo, loginSessionClientType=$loginSessionClientType, loginSessionIpCountry=$loginSessionIpCountry, loginSessionLoginMethod=$loginSessionLoginMethod, profileVisibility=$profileVisibility]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+      json[r'account_created_time'] = this.accountCreatedTime;
+      json[r'account_id_db'] = this.accountIdDb;
       json[r'account_online'] = this.accountOnline;
       json[r'account_state'] = this.accountState;
       json[r'email_address'] = this.emailAddress;
@@ -93,6 +105,8 @@ class AccountExtraInfoSettings {
       }());
 
       return AccountExtraInfoSettings(
+        accountCreatedTime: mapValueOfType<bool>(json, r'account_created_time') ?? false,
+        accountIdDb: mapValueOfType<bool>(json, r'account_id_db') ?? false,
         accountOnline: mapValueOfType<bool>(json, r'account_online') ?? false,
         accountState: mapValueOfType<bool>(json, r'account_state') ?? false,
         emailAddress: mapValueOfType<bool>(json, r'email_address') ?? false,

@@ -105,7 +105,7 @@ class AccountAdminApi {
 
   /// Get account ID from email
   ///
-  /// # Access  Permission [model_account::Permissions::admin_find_account_by_email_address] is required.
+  /// If no account has the email address as its current email address, the first account with a matching pending email address change is returned.  # Access  Permission [model_account::Permissions::admin_find_account_by_email_address] is required.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -141,7 +141,7 @@ class AccountAdminApi {
 
   /// Get account ID from email
   ///
-  /// # Access  Permission [model_account::Permissions::admin_find_account_by_email_address] is required.
+  /// If no account has the email address as its current email address, the first account with a matching pending email address change is returned.  # Access  Permission [model_account::Permissions::admin_find_account_by_email_address] is required.
   ///
   /// Parameters:
   ///
@@ -1595,6 +1595,55 @@ class AccountAdminApi {
   /// * [SetAccountBanState] setAccountBanState (required):
   Future<void> postSetBanState(SetAccountBanState setAccountBanState, { Future<void>? abortTrigger, }) async {
     final response = await postSetBanStateWithHttpInfo(setAccountBanState, abortTrigger: abortTrigger,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+  }
+
+  /// Set email verification state for any account.
+  ///
+  /// # Access  Permission [model::Permissions::admin_change_email_address] is required.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [SetEmailVerified] setEmailVerified (required):
+  Future<Response> postSetEmailVerifiedWithHttpInfo(SetEmailVerified setEmailVerified, { Future<void>? abortTrigger, }) async {
+    // ignore: prefer_const_declarations
+    final path = r'/account_api/set_email_verified';
+
+    // ignore: prefer_final_locals
+    Object? postBody = setEmailVerified;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
+    );
+  }
+
+  /// Set email verification state for any account.
+  ///
+  /// # Access  Permission [model::Permissions::admin_change_email_address] is required.
+  ///
+  /// Parameters:
+  ///
+  /// * [SetEmailVerified] setEmailVerified (required):
+  Future<void> postSetEmailVerified(SetEmailVerified setEmailVerified, { Future<void>? abortTrigger, }) async {
+    final response = await postSetEmailVerifiedWithHttpInfo(setEmailVerified, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

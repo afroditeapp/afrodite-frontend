@@ -15,8 +15,10 @@ class AccountFilters {
   AccountFilters({
     this.accountOnline,
     this.accountState,
+    this.emailContains,
     this.loginSessionBasicAppAttestationValidity,
     this.loginSessionIpCountryIsNot,
+    this.profileNameContains,
     this.profileVisibility,
   });
 
@@ -36,6 +38,15 @@ class AccountFilters {
   ///
   AccountState? accountState;
 
+  /// Includes accounts whose current email address or pending email address change contains the provided text (case insensitive substring match).
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? emailContains;
+
   /// Includes accounts whose latest login session basic app attestation validity matches the provided value. Valid basic app attestation means valid iOS app attestation token or valid Android app and device integrity values. Accounts without a login session are included when the value is false.
   ///
   /// Please note: This property should have been non-nullable! Since the specification file
@@ -54,6 +65,15 @@ class AccountFilters {
   ///
   String? loginSessionIpCountryIsNot;
 
+  /// Includes accounts whose profile name contains the provided text (case insensitive substring match). Accounts without a profile name are not included.
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? profileNameContains;
+
   ///
   /// Please note: This property should have been non-nullable! Since the specification file
   /// does not include a default value (using the "default:" property), however, the generated
@@ -66,8 +86,10 @@ class AccountFilters {
   bool operator ==(Object other) => identical(this, other) || other is AccountFilters &&
     other.accountOnline == accountOnline &&
     other.accountState == accountState &&
+    other.emailContains == emailContains &&
     other.loginSessionBasicAppAttestationValidity == loginSessionBasicAppAttestationValidity &&
     other.loginSessionIpCountryIsNot == loginSessionIpCountryIsNot &&
+    other.profileNameContains == profileNameContains &&
     other.profileVisibility == profileVisibility;
 
   @override
@@ -75,12 +97,14 @@ class AccountFilters {
     // ignore: unnecessary_parenthesis
     (accountOnline == null ? 0 : accountOnline!.hashCode) +
     (accountState == null ? 0 : accountState!.hashCode) +
+    (emailContains == null ? 0 : emailContains!.hashCode) +
     (loginSessionBasicAppAttestationValidity == null ? 0 : loginSessionBasicAppAttestationValidity!.hashCode) +
     (loginSessionIpCountryIsNot == null ? 0 : loginSessionIpCountryIsNot!.hashCode) +
+    (profileNameContains == null ? 0 : profileNameContains!.hashCode) +
     (profileVisibility == null ? 0 : profileVisibility!.hashCode);
 
   @override
-  String toString() => 'AccountFilters[accountOnline=$accountOnline, accountState=$accountState, loginSessionBasicAppAttestationValidity=$loginSessionBasicAppAttestationValidity, loginSessionIpCountryIsNot=$loginSessionIpCountryIsNot, profileVisibility=$profileVisibility]';
+  String toString() => 'AccountFilters[accountOnline=$accountOnline, accountState=$accountState, emailContains=$emailContains, loginSessionBasicAppAttestationValidity=$loginSessionBasicAppAttestationValidity, loginSessionIpCountryIsNot=$loginSessionIpCountryIsNot, profileNameContains=$profileNameContains, profileVisibility=$profileVisibility]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -94,6 +118,11 @@ class AccountFilters {
     } else {
       json[r'account_state'] = null;
     }
+    if (this.emailContains != null) {
+      json[r'email_contains'] = this.emailContains;
+    } else {
+      json[r'email_contains'] = null;
+    }
     if (this.loginSessionBasicAppAttestationValidity != null) {
       json[r'login_session_basic_app_attestation_validity'] = this.loginSessionBasicAppAttestationValidity;
     } else {
@@ -103,6 +132,11 @@ class AccountFilters {
       json[r'login_session_ip_country_is_not'] = this.loginSessionIpCountryIsNot;
     } else {
       json[r'login_session_ip_country_is_not'] = null;
+    }
+    if (this.profileNameContains != null) {
+      json[r'profile_name_contains'] = this.profileNameContains;
+    } else {
+      json[r'profile_name_contains'] = null;
     }
     if (this.profileVisibility != null) {
       json[r'profile_visibility'] = this.profileVisibility;
@@ -129,8 +163,10 @@ class AccountFilters {
       return AccountFilters(
         accountOnline: mapValueOfType<bool>(json, r'account_online'),
         accountState: AccountState.fromJson(json[r'account_state']),
+        emailContains: mapValueOfType<String>(json, r'email_contains'),
         loginSessionBasicAppAttestationValidity: mapValueOfType<bool>(json, r'login_session_basic_app_attestation_validity'),
         loginSessionIpCountryIsNot: mapValueOfType<String>(json, r'login_session_ip_country_is_not'),
+        profileNameContains: mapValueOfType<String>(json, r'profile_name_contains'),
         profileVisibility: ProfileVisibility.fromJson(json[r'profile_visibility']),
       );
     }
