@@ -91,9 +91,21 @@ watch-freezed-code:
 WEB_DEPENDENCIES = web/drift_worker.js web/sqlite3.wasm web/native_push.js web/native_push_sw.js web/zxing.js
 RUST_UTILS = packages/native_utils_ffi/rust_utils
 
-.PHONY: run-web-dev prepare-web
+WEB_HOSTNAME ?= localhost
+
+.PHONY: run-docker-dev run-web-dev prepare-web
+run-docker-dev:
+	docker build -t afrodite-frontend:dev \
+		--build-arg FLUTTER_VERSION="$$(awk -F"'" '/^  flutter: / {print $$2; exit}' pubspec.yaml)" \
+		--build-arg RUST_VERSION="$$(awk -F'"' '/^channel = / {print $$2; exit}' $(RUST_UTILS)/rust-toolchain.toml)" \
+		--build-arg DEV_UID="$$(id -u)" --build-arg DEV_GID="$$(id -g)" - < Dockerfile
+	docker run --rm --init -i $$(if test -t 0; then echo -t; fi) \
+		-p 127.0.0.1:51758:51758 \
+		-v "$$(pwd):/workspace" -v "afrodite-frontend-dev-$$(id -u):/cache" \
+		afrodite-frontend:dev
+
 run-web-dev: prepare-web
-	flutter run -d web-server --web-hostname localhost --web-port 51758
+	flutter run -d web-server --web-hostname $(WEB_HOSTNAME) --web-port 51758
 
 prepare-web: create-placeholder-config-services $(WEB_DEPENDENCIES) web/rust_utils_bg.wasm
 
