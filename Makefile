@@ -88,33 +88,54 @@ watch-translations-linux:
 watch-freezed-code:
 	fswatch -o -e Updated lib/model/freezed | xargs -n1 -I{} make update-freezed-code
 
+WEB_DEPENDENCIES = web/drift_worker.js web/sqlite3.wasm web/native_push.js web/native_push_sw.js web/zxing.js
+RUST_UTILS = packages/native_utils_ffi/rust_utils
+
+.PHONY: run-web-dev prepare-web
+run-web-dev: prepare-web
+	flutter run -d web-server --web-hostname localhost --web-port 51758
+
+prepare-web: create-placeholder-config-services $(WEB_DEPENDENCIES) web/rust_utils_bg.wasm
+
+web/drift_worker.js web/sqlite3.wasm: url = https://github.com/simolus3/drift/releases/download/drift-2.35.3/$(@F)
+web/native_push.js web/native_push_sw.js: url = https://github.com/jutuon/native_push/raw/bfca64a9dbb4c1a20ce2cbf875f9a12fbbe9ccd8/example/web/$(@F)
+web/zxing.js: url = https://unpkg.com/@zxing/library@0.23.0
+
+web/drift_worker.js: sha256 = a54b81412d4c4ab56653bb9e4c02912b0820bb37e2bba00722ddef4d78083d4a
+web/sqlite3.wasm: sha256 = efd308be92a34f3aa15f289a37f213b0230fd80888a1364326ee29579d892d37
+web/native_push.js: sha256 = e08271405ce742745ef21839f93f80124d4aca2b52aa1ededb4633f59882e046
+web/native_push_sw.js: sha256 = ab219aa12c9551b7d30c2118f372439ee2e69bab5de484170a4a18a5cda47e56
+web/zxing.js: sha256 = 3ede94153fb0c5b67a12d7adff6decd827c2b22714fdc6faecf27a8f20937ea6
+
+$(WEB_DEPENDENCIES): Makefile
+	@set -e; tmp=$$(mktemp "$@.XXXXXX"); \
+	trap 'rm -f "$$tmp"' EXIT; \
+	curl -fL "$(url)" -o "$$tmp"; \
+	echo "$(sha256)  $$tmp" | shasum -a 256 -c; \
+	chmod 644 "$$tmp"; \
+	mv "$$tmp" "$@"
+
 remove-and-download-drift-web-dependencies:
-	rm -f web/drift_worker.js
-	rm -f web/sqlite3.wasm
-	cd web && curl "https://github.com/simolus3/drift/releases/download/drift-2.35.3/drift_worker.js" -L -o drift_worker.js
-	echo "a54b81412d4c4ab56653bb9e4c02912b0820bb37e2bba00722ddef4d78083d4a  web/drift_worker.js" | shasum -a 256 -c || (rm -f web/drift_worker.js && exit 1)
-	cd web && curl "https://github.com/simolus3/drift/releases/download/drift-2.35.3/sqlite3.wasm" -L -o sqlite3.wasm
-	echo "efd308be92a34f3aa15f289a37f213b0230fd80888a1364326ee29579d892d37  web/sqlite3.wasm" | shasum -a 256 -c || (rm -f web/sqlite3.wasm && exit 1)
+	$(MAKE) -B web/drift_worker.js web/sqlite3.wasm
 
 remove-and-download-native-push-web-dependencies:
-	rm -f web/native_push.js
-	rm -f web/native_push_sw.js
-	cd web && curl "https://github.com/jutuon/native_push/raw/bfca64a9dbb4c1a20ce2cbf875f9a12fbbe9ccd8/example/web/native_push.js" -L -o native_push.js
-	echo "e08271405ce742745ef21839f93f80124d4aca2b52aa1ededb4633f59882e046  web/native_push.js" | shasum -a 256 -c || (rm -f web/native_push.js && exit 1)
-	cd web && curl "https://github.com/jutuon/native_push/raw/bfca64a9dbb4c1a20ce2cbf875f9a12fbbe9ccd8/example/web/native_push_sw.js" -L -o native_push_sw.js
-	echo "ab219aa12c9551b7d30c2118f372439ee2e69bab5de484170a4a18a5cda47e56  web/native_push_sw.js" | shasum -a 256 -c || (rm -f web/native_push_sw.js && exit 1)
+	$(MAKE) -B web/native_push.js web/native_push_sw.js
 
 remove-and-download-mobile-scanner-web-dependencies:
-	rm -f web/zxing.js
-	cd web && curl "https://unpkg.com/@zxing/library@0.23.0" -L -o zxing.js
-	echo "3ede94153fb0c5b67a12d7adff6decd827c2b22714fdc6faecf27a8f20937ea6  web/zxing.js" | shasum -a 256 -c || (rm -f web/zxing.js && exit 1)
+	$(MAKE) -B web/zxing.js
+
+web/rust_utils.js: Makefile $(addprefix $(RUST_UTILS)/,Cargo.toml Cargo.lock rust-toolchain.toml) \
+		$(shell find $(RUST_UTILS)/src)
+	$(MAKE) build-rust-utils-for-web
+
+# wasm-pack produces both files in one build.
+web/rust_utils_bg.wasm: | web/rust_utils.js
+	test -f $@ || $(MAKE) build-rust-utils-for-web
 
 build-rust-utils-for-web:
-	rm -f web/rust_utils_bg.wasm
-	rm -f web/rust_utils.js
-	cd packages/native_utils_ffi/rust_utils && wasm-pack build --target web --no-typescript --no-pack --out-dir target/pkg --release
-	cp packages/native_utils_ffi/rust_utils/target/pkg/rust_utils_bg.wasm web
-	cp packages/native_utils_ffi/rust_utils/target/pkg/rust_utils.js web
+	cd $(RUST_UTILS) && wasm-pack build --target web --no-typescript --no-pack --out-dir target/pkg --release
+	cp $(RUST_UTILS)/target/pkg/rust_utils_bg.wasm web
+	cp $(RUST_UTILS)/target/pkg/rust_utils.js web
 
 build-android-release:
 	flutter build apk --release --dart-define=GIT_COMMIT_ID=`git rev-parse --short HEAD`

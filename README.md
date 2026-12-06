@@ -23,17 +23,20 @@ Tagged preview versions (0.x) of frontend and backend
 with the same minor version number are compatible with each other.
 Main branch might be broken or incompatible with the backend.
 
+### Local web development
+
+Follow the [two-command quick start](docs/development.md#local-web-development) to run the app locally.
+
+### Release builds
+
 1. Install [dependencies](#dependencies).
 
-2. Add [placeholder files](#placeholder-files-needed-for-compiling-the-project).
-   If building for iOS then also add missing
+2. For web, run `make prepare-web`. For Android or iOS, add the
+   [placeholder files](#placeholder-files-needed-for-compiling-the-project).
+   For iOS, also add the missing
    [iOS project files](#add-missing-ios-project-files).
-   If building for Web then also run
-   [Web build required commands](#web-build-required-commands) once.
 
-3. To run against a local backend in your browser, follow the
-   [local web development guide](docs/development.md#local-web-development).
-   For a release build, run the following commands.
+3. Build and run the frontend.
 
 ```
 flutter devices
@@ -150,18 +153,6 @@ APNs notifications require that NotificationService is working
 and `lib/config_services.dart` iosAppGroupIdentifier function
 returns a valid value.
 
-
-### Web build required commands
-
-Run these once so that required files will be available.
-
-```sh
-cd afrodite-frontend
-make remove-and-download-drift-web-dependencies
-make remove-and-download-native-push-web-dependencies
-make remove-and-download-mobile-scanner-web-dependencies
-make build-rust-utils-for-web
-```
 
 ## About Assets
 
