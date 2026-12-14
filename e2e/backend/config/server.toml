@@ -1,0 +1,6 @@
+# Backend config for end-to-end tests. Do not use in production.
+
+[[demo_accounts]]
+database_id = 0
+username = "username"
+password = "password"

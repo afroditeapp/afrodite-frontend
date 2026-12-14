@@ -202,6 +202,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   build_runner: ^2.16.1
   flutter_launcher_icons: ^0.14.4
+  patrol: ^4.11.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -261,3 +262,6 @@ flutter_launcher_icons:
   android: true
   ios: true
   remove_alpha_ios: true
+
+patrol:
+  test_directory: e2e/patrol_test

@@ -81,3 +81,6 @@ ios/Runner.xcodeproj
 # iOS app entitlements
 ios/Runner/Runner.entitlements
 ios/NotificationService/NotificationService.entitlements
+
+# Patrol end-to-end tests
+/test_bundle.dart
